@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:bookia_store_app/core/app_url/app_url.dart';
+import 'package:bookia_store_app/core/constants/pref_keys.dart';
+import 'package:bookia_store_app/core/helpers/pref_helper.dart';
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -35,13 +37,13 @@ class DioClient {
         CancelToken? cancelToken,
       }) async {
     try {
-      // final token = PrefHelper.getString(PrefKeys.token);
-      //
-      // if (token != null && token.isNotEmpty) {
-      //   dio.options.headers['Authorization'] = token;
-      // } else {
-      //   dio.options.headers.remove('Authorization');
-      // }
+      final token = PrefHelper.getString(PrefKeys.token);
+
+      if (token != null && token.isNotEmpty) {
+        dio.options.headers['Authorization'] = 'Bearer $token';
+      } else {
+        dio.options.headers.remove('Authorization');
+      }
 
       final response = await dio.get(
         uri,
@@ -80,13 +82,13 @@ class DioClient {
         CancelToken? cancelToken,
       }) async {
     try {
-      // final token = PrefHelper.getString(PrefKeys.token);
-      //
-      // if (token != null && token.isNotEmpty) {
-      //   dio.options.headers['Authorization'] = token;
-      // } else {
-      //   dio.options.headers.remove('Authorization');
-      // }
+      final token = PrefHelper.getString(PrefKeys.token);
+
+      if (token != null && token.isNotEmpty) {
+        dio.options.headers['Authorization'] = 'Bearer $token';
+      } else {
+        dio.options.headers.remove('Authorization');
+      }
       if (formData != null) {
         dio.options.headers.remove('Content-Type');
       }
@@ -106,13 +108,6 @@ class DioClient {
 
   Future<Response> postRawData(String uri,Map<String,dynamic> modelData) async {
     try {
-      /*Preferences preferences = Preferences();
-      var model = preferences.getUserData();
-       if(model!=null){
-        dio.options.headers['Authorization'] =model.auth;
-
-      }*/
-
       var response =
       await dio.post(uri, data:jsonEncode(modelData));
       return response;

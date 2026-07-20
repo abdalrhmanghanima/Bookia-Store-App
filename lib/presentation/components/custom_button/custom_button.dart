@@ -44,27 +44,20 @@ class CustomButton extends StatelessWidget {
       focusColor: Colors.transparent,
       onTap: isLoading ? null : onTap,
       child: Container(
-        alignment: Alignment.center,
         width: width ?? Dimens.width,
         height: height ?? 56.h,
-        child: Card(
-          elevation: elevation ?? 0,
-          surfaceTintColor: Colors.transparent,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
           color: bg,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(radius ?? 12.r),
-          ),
-          child: Center(
-            child: isLoading
-                ? CustomLoading()
-                : CustomText(
-              title: title,
-              fontSize: fontSize ?? 14.sp,
-              fontColor: fontColor ?? AppColors.white,
-              fontWeight: fontWeight ?? FontWeight.normal,
-              maxLines: 1,
-            ),
-          ),
+          borderRadius: BorderRadius.circular(radius ?? 8.r),
+        ),
+        child: isLoading
+            ? const CustomLoading()
+            : CustomText(
+          title: title,
+          fontSize: fontSize ?? 14.sp,
+          fontColor: fontColor ?? AppColors.white,
+          fontWeight: fontWeight ?? FontWeight.normal,
         ),
       ),
     );

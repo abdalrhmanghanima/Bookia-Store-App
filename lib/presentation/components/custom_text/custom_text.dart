@@ -1,3 +1,4 @@
+import 'package:bookia_store_app/core/app_theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/app_theme/text_styles.dart';
@@ -14,7 +15,7 @@ class CustomText extends StatelessWidget {
   const CustomText({
     super.key,
     required this.title,
-    this.fontColor = Colors.black,
+    this.fontColor = AppColors.black,
     this.fontSize = 14,
     this.fontWeight = FontWeight.normal,
     this.maxLines,

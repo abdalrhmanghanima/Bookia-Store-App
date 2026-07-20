@@ -16,8 +16,9 @@ class CustomTextFormField extends StatelessWidget {
   final ValueChanged<String>? onChange;
   final FocusNode? focusNode;
   final void Function()? onTap;
+  final String? Function(String?)? validator;
 
-  const CustomTextFormField({super.key,required this.controller,this.hint,this.prefix,this.suffix,this.textInputType ,this.readOnly = false,this.bgColor, this.onChange, this.borderRadius, this.focusNode, this.onTap});
+  const CustomTextFormField({super.key,required this.controller,this.hint,this.prefix,this.suffix,this.textInputType ,this.readOnly = false,this.bgColor, this.onChange, this.borderRadius, this.focusNode, this.onTap, this.validator});
 
   @override
   Widget build(BuildContext context) {
@@ -25,8 +26,9 @@ class CustomTextFormField extends StatelessWidget {
       padding:  EdgeInsets.symmetric(horizontal: Dimens.padding_16h),
       height: 56.h,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: bgColor??AppColors.inputBg,borderRadius: BorderRadius.circular(borderRadius??16.r)),
+      decoration: BoxDecoration(color: bgColor??AppColors.white,borderRadius: BorderRadius.circular(borderRadius??8.r),border: Border.all(color: AppColors.border)),
       child: TextFormField(
+        validator: validator,
         focusNode: focusNode,
         onTap: onTap,
         readOnly:readOnly ,
@@ -39,7 +41,7 @@ class CustomTextFormField extends StatelessWidget {
         decoration: InputDecoration(
           border: InputBorder.none,
           hintText: hint,
-          hintStyle: AppTextStyles().normalText().textColorNormal(AppColors.inputHint),
+          hintStyle: AppTextStyles().normalText().textColorNormal(AppColors.gray),
           suffixIcon: suffix,
           prefixIcon: prefix,
           suffixIconConstraints:   BoxConstraints(maxHeight: 24.h,maxWidth:96.w,minWidth: 45.w,),

@@ -1,5 +1,6 @@
 import 'package:bookia_store_app/core/app_theme/app_colors.dart';
 import 'package:bookia_store_app/core/extensions/num_extensions.dart';
+import 'package:bookia_store_app/core/navigator/navigator.dart';
 import 'package:bookia_store_app/core/resources/font_size.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -24,34 +25,56 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? onPressed;
   final double? spacing;
 
-
-
-  const CustomAppBar(
-      {super.key,
-      this.title,
-      this.fontSize,
-      this.fontColor,
-      this.showBackArrow,
-      this.centerTitle,
-      this.actions,
-      this.showToolBar,
-      this.elevation,
-      this.bgColor,
-      this.systemUiOverlayStyle,
-        this.iconPath,
-        this.onPressed, this.spacing, this.leadingHeight, this.leadingWidth,
-      });
+  const CustomAppBar({
+    super.key,
+    this.title,
+    this.fontSize,
+    this.fontColor,
+    this.showBackArrow,
+    this.centerTitle,
+    this.actions,
+    this.showToolBar,
+    this.elevation,
+    this.bgColor,
+    this.systemUiOverlayStyle,
+    this.iconPath,
+    this.onPressed,
+    this.spacing,
+    this.leadingHeight,
+    this.leadingWidth,
+  });
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      titleSpacing:spacing?? 0,
+      leadingWidth: 70.w,
+      titleSpacing: spacing ?? 0,
       backgroundColor: AppColors.primary,
       leading: iconPath != null
-          ? IconButton(
-            onPressed: onPressed,
-            icon: SvgPicture.asset(iconPath!,width:leadingWidth??20.w ,height: leadingHeight??14.w,),
-          )
+          ? Align(
+              alignment: Alignment.center,
+              child: Container(
+                margin: EdgeInsetsDirectional.only(start: 22.w, top: 12.h),
+                width: 41.w,
+                height: 41.w,
+                decoration: BoxDecoration(
+                  border: Border.all(color: AppColors.border),
+                  borderRadius: BorderRadius.circular(12.r),
+                  color: AppColors.white,
+                ),
+                child: Padding(
+                  padding: EdgeInsets.all(9.r),
+                  child: InkWell(
+                    onTap: () => NavigatorHandler.pop(),
+                    child: SvgPicture.asset(
+                      iconPath!,
+                      width: 19.w,
+                      height: 19.w,
+                    ),
+                  ),
+                ),
+              ),
+            )
           : null,
       elevation: elevation,
       systemOverlayStyle: systemUiOverlayStyle,
@@ -59,12 +82,12 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: CustomText(
         title: title ?? '',
         fontSize: fontSize ?? AppFonts.font_18,
-        fontColor: fontColor??AppColors.black,
+        fontColor: fontColor ?? AppColors.black,
         fontWeight: FontWeight.bold,
       ),
-      centerTitle: centerTitle??false,
+      centerTitle: centerTitle ?? false,
       actions: actions,
-      automaticallyImplyLeading: showBackArrow??true,
+      automaticallyImplyLeading: showBackArrow ?? true,
     );
   }
 
